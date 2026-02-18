@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lista de tareas</title>
+  <link rel="stylesheet" href="index.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+</head>
+<body>
+  <main id="main-container">
+    <!-- Formulario -->
+    <form id="main-form">
+      <div class="main-form-input-container">
+        <label for="task-input">Tarea</label>
+        <input type="text" name="task-input" id="task-input" class="form-input" placeholder="¿Qué necesitas hacer hoy?" autocomplete="off">
+        <p class="main-form-helper-text">
+          Escribe una tarea para agregar.
+        </p>
+      </div>
+      <button disabled id="main-form-btn">Crear</button>
+    </form>
+    <!-- Lista -->
+    <ul id="tasks-list"></ul>
+    <template id="template-task-item">
+      <li class="tasks-list-item" data-editing="false" data-completed="false">
+        <div class="inputs-container">
+          <button class="check-btn" aria-label="Completar">
+            <ion-icon name="checkbox-outline"></ion-icon>
+          </button>
+          <input class="tasks-list-item-text-input" type="text" value="" readonly>
+        </div>
+        <div class="btns-container">
+          <button class="edit-btn">
+            <ion-icon name="create-outline" data-default-icon="create-outline"></ion-icon>
+          </button>
+          <button class="delete-btn">
+            <ion-icon name="trash-outline"></ion-icon>
+          </button>
+        </div>
+      </li>
+    </template>
+  </main>
+  <script type="module" src="index.js"></script>
+  <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</body>
+</html>
